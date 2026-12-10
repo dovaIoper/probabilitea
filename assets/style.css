@@ -1,0 +1,107 @@
+.stApp{background:linear-gradient(135deg,#f4eed5,#e5e9d5);color:#29463e} [data-testid="stSidebar"]{background:#dce5ce;border-right:3px solid #a0b45f} h1,h2,h3{color:#29463e!important;font-family:Georgia,serif!important} .block-container{max-width:1150px;padding-top:2.5rem} [data-testid="stButton"] button,[data-testid="stDownloadButton"] button{border:2px solid #78947b;border-radius:8px;background:#f9f5e5;color:#29463e;box-shadow:0 3px #a5b58e} [data-testid="stButton"] button:hover{background:#dce5ce;color:#29463e} [data-testid="stDataFrame"],[data-testid="stPlotlyChart"]{border:1px solid #b6c4a1;border-radius:12px;overflow:hidden} .cafehero{position:relative;overflow:hidden;border:4px solid #49675a;border-radius:14px;background:#29463e;min-height:340px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px #c6a77b;margin-bottom:20px} .cafehero img{position:absolute;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:.72} .cafetitle{position:relative;background:#29463ee8;color:#f4eed5;padding:24px 35px;border:2px solid #e8d58f;border-radius:8px;z-index:2} .cafetitle strong{font: bold clamp(28px,5vw,54px) Georgia;display:block} .rain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(110deg,transparent 0 42px,#e1f4ed44 43px 44px,transparent 45px 70px);animation:rain 2s linear infinite} @keyframes rain{to{transform:translate(35px,70px)}} .cat{display:inline-block;animation:bob 2s ease-in-out infinite;font-size:28px} @keyframes bob{50%{transform:translateY(-4px)}} .menulabel{font: bold 20px Georgia;color:#29463e;margin-top:12px} .stamp{display:inline-block;border:2px dashed #78947b;border-radius:50%;padding:8px;margin:3px;background:#f4eed5} .notebook{background:#f9f5e5;border-left:5px solid #a0b45f;padding:12px 18px;border-radius:6px;margin-bottom:12px} @media(prefers-reduced-motion:reduce){.rain,.cat{animation:none}}
+
+/* v2.1 layout refinement */
+:root{--forest:#29463e;--cream:#f9f5e5;--line:#b6c4a1}
+.block-container{max-width:1120px;padding:2rem clamp(1rem,3vw,3rem) 3rem}
+[data-testid="stSidebar"]{border-right:1px solid var(--line)}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.65rem}
+.sidebrand{padding:.75rem 0 1rem;border-bottom:1px solid var(--line);display:grid;gap:.3rem}
+.sidebrand span{font-size:.65rem;letter-spacing:.15em}.sidebrand strong{font: bold clamp(1.5rem,3vw,2rem) Georgia,serif}.sidebrand small{font-size:.8rem}
+[data-testid="stSidebar"] [role="radiogroup"]{gap:.25rem;flex-wrap:wrap}
+[data-testid="stSidebar"] [role="radiogroup"] label{align-items:flex-start;padding:.45rem .5rem;border-radius:7px;white-space:normal;overflow-wrap:anywhere;margin:0;min-width:0}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){background:#c4d4b4;box-shadow:inset 3px 0 #49675a}
+[data-testid="stSidebar"] [role="radiogroup"] label p{font-size:.84rem;line-height:1.35;margin:0}
+[data-testid="stSidebar"] h3{font-size:1.15rem;margin-top:.5rem}
+.cafehero{min-height:clamp(210px,30vw,300px);border-width:2px;box-shadow:0 4px #c6a77b;margin-bottom:.75rem}
+.cafetitle{padding:1.1rem clamp(1rem,4vw,2rem);max-width:90%}.cafetitle strong{font-size:clamp(1.8rem,5vw,3rem)}.cafetitle p{margin:.4rem 0}.cafetitle small{letter-spacing:.1em;font-size:.7rem}
+.menuheading{min-height:118px;display:flex;flex-direction:column;gap:.35rem}.menuheading small{font-size:.7rem;letter-spacing:.12em;color:#49675a}.menuheading h3{font-size:1.25rem;margin:0;padding:0}.menuheading p{font-size:.88rem;line-height:1.4;margin:0;overflow-wrap:anywhere}
+[data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--line);border-radius:12px;background:#f9f5e5aa}
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button{min-height:2.65rem;box-shadow:0 2px #a5b58e;white-space:normal;line-height:1.3}
+[data-testid="stNumberInput"],[data-testid="stTextInput"],[data-testid="stSelectbox"]{max-width:100%}
+[data-testid="stDataFrame"],[data-testid="stPlotlyChart"]{max-width:100%;min-width:0;background:var(--cream)}
+.petgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.petcard{display:grid;justify-items:center;align-content:center;gap:.25rem;padding:.5rem .25rem;background:#f4eed5;border:1px solid var(--line);border-radius:10px;min-width:0}.petcard.selected{border:2px solid #49675a;background:#edf1dd}.petcard img{width:100%;height:58px;object-fit:contain;image-rendering:pixelated}.petcard strong{font-size:.85rem}.petcard small{font-size:.68rem}.petcard .cat{animation:breath 3s ease-in-out infinite;transform-origin:bottom center}@keyframes breath{50%{transform:scaleY(.96)}}
+.stampgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem}.stampgrid .stamp{display:grid;place-items:center;aspect-ratio:1;padding:0;margin:0;font-size:.8rem}
+.notebook{font-size:.75rem;letter-spacing:.07em;line-height:1.5}
+@media(max-width:640px){.block-container{padding:1rem .75rem 2rem}.menuheading{min-height:0}.cafetitle{padding:.8rem}.cafehero{min-height:210px}[data-testid="stHorizontalBlock"]{flex-wrap:wrap}[data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{flex:1 1 100%!important;min-width:0!important;width:100%!important}}
+@media(prefers-reduced-motion:reduce){.petcard .cat,.rain{animation:none}}
+
+/* v2.2: accessible contrast and a reserved decorative companion strip */
+:root{--forest:#203d30;--cream:#fffcf3;--line:#849478;--secondary:#53634e}
+.stApp{background:#faf6e9;color:var(--forest)}
+[data-testid="stSidebar"]{background:#e4ead9;border-right:1px solid var(--line)}
+h1,h2,h3,h4{color:var(--forest)!important}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p,.sidebrand small,.menuheading small{color:var(--secondary)!important;opacity:1}
+[data-testid="stWidgetLabel"] p,[data-testid="stRadio"] label p{color:var(--forest)!important}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){background:#d3dfc3;box-shadow:inset 3px 0 #345846}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover{background:#dbe5ce}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stDataFrame"],[data-testid="stPlotlyChart"]{background:#fffcf3;border-color:var(--line)}
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button{background:#345846;color:#fff;border:1px solid #203d30;box-shadow:0 2px #a0ad92}
+[data-testid="stButton"] button:hover,[data-testid="stDownloadButton"] button:hover{background:#203d30;color:#fff}
+[data-testid="stButton"] button p,[data-testid="stDownloadButton"] button p{color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #345846!important;outline-offset:2px}
+[data-baseweb="input"],[data-baseweb="select"]>div,[data-baseweb="textarea"]{background:#fffdf7!important;border-color:#849478!important}
+[data-baseweb="input"] input,[data-baseweb="textarea"] textarea{color:#203d30!important;-webkit-text-fill-color:#203d30}
+[data-baseweb="input"]:has(input:disabled){background:#eae2ce!important;opacity:1}
+[data-baseweb="input"] input:disabled{opacity:1;color:#53634e!important;-webkit-text-fill-color:#53634e}
+.notebook{background:#eae2ce;color:#203d30;border-left-color:#345846}
+.cafetitle{color:#fffaf0;background:#203d30ed}.cafetitle p,.cafetitle small{color:#fffaf0}
+/* The strip is outside the scrolling content, and never receives clicks. */
+.stApp:has(.ambient-cats) [data-testid="stMain"],.stApp:has(.ambient-cats) section.main{height:calc(100dvh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto}
+.ambient-cats{position:fixed;bottom:0;left:0;right:0;height:64px;background:#eae2ce;border-top:1px solid #a0ad92;pointer-events:none;z-index:5;overflow:hidden}
+.ambient-cat{position:absolute;bottom:5px;left:0;width:62px;height:49px;animation:roam 55s ease-in-out infinite;will-change:transform}
+.ambient-cat img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;animation:cat-idle 3s ease-in-out infinite;transform-origin:bottom center}
+.ambient-cat.mochi{animation-duration:69s;animation-delay:-25s;bottom:8px}
+@keyframes roam{0%,100%{transform:translateX(8vw)} 20%,32%{transform:translateX(35vw)} 60%,72%{transform:translateX(calc(100vw - 80px))} 90%{transform:translateX(25vw)}}
+@keyframes cat-idle{50%{transform:scaleY(.95)}}
+@media(max-width:640px){.ambient-cats{height:48px}.ambient-cat{width:46px;height:36px}.stApp:has(.ambient-cats) [data-testid="stMain"],.stApp:has(.ambient-cats) section.main{height:calc(100dvh - 48px);max-height:calc(100dvh - 48px)}}
+@media(prefers-reduced-motion:reduce){.ambient-cat,.ambient-cat img{animation:none}.ambient-cat.matcha{left:20%}.ambient-cat.mochi{left:70%}}
+
+/* v2.3 typography, stamp and ambient sprite */
+:root{--heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;--body:"Trebuchet MS", system-ui, sans-serif;--forest:#203d30;--secondary:#455440;--line:#77876c}
+.stApp, .stApp p, .stApp label, .stApp button, .stApp input{font-family:var(--body)}
+h1,h2,h3,h4,.sidebrand strong,.cafetitle strong,.menulabel{font-family:var(--heading)!important;letter-spacing:-.025em}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){background:#c8d9b7;color:#203d30}
+[data-testid="stDataFrame"]{border:1px solid #77876c}
+.stamp.earned{background:#d3dfc3;border:2px solid #345846;color:#203d30}.stamp.fresh{animation:stamp-press .55s cubic-bezier(.2,.8,.3,1) both}
+@keyframes stamp-press{0%{transform:scale(1.65) rotate(-16deg);opacity:.2}65%{transform:scale(.88) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.ambient-cats{height:82px}.stApp:has(.ambient-cats) [data-testid="stMain"],.stApp:has(.ambient-cats) section.main{height:calc(100dvh - 82px);max-height:calc(100dvh - 82px)}
+.matcha-track{position:absolute;left:0;bottom:4px;width:60px;height:40px;animation:matcha-trip 32s linear infinite;pointer-events:none}.matcha-sprite{width:100%;height:100%;overflow:visible;animation:matcha-facing 32s steps(1,end) infinite}.pose{visibility:hidden}.pose.idle{visibility:visible;animation:idle-state 32s steps(1,end) infinite}.pose.run1{animation:run-state 32s steps(1,end) infinite}.pose.run2{animation:run-state2 32s steps(1,end) infinite}.pose.start{animation:start-state 32s steps(1,end) infinite}.pose.jump{animation:jump-state 32s steps(1,end) infinite}.pose.transition{animation:transition-state 32s steps(1,end) infinite}.pose.fall{animation:fall-state 32s steps(1,end) infinite}.pose.wall{animation:wall-state 32s steps(1,end) infinite}
+@keyframes matcha-trip{0%,20%{transform:translate(8vw,0)}42%{transform:translate(calc(100vw - 65px),0)}43%{transform:translate(calc(100vw - 65px),0)}46%{transform:translate(calc(100vw - 82px),-30px)}49%{transform:translate(calc(100vw - 110px),0)}65%,75%{transform:translate(48vw,0)}76%{transform:translate(48vw,0)}79%{transform:translate(40vw,-30px)}82%{transform:translate(32vw,0)}94%,100%{transform:translate(8vw,0)}}
+@keyframes matcha-facing{0%,42%{transform:scaleX(1)}43%,99%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes idle-state{0%,19%,65%,74%,94%,100%{visibility:visible}20%,75%,82%{visibility:hidden}}
+@keyframes start-state{0%,74%,76%,100%{visibility:hidden}75%{visibility:visible}}
+@keyframes wall-state{0%,42%,46%,100%{visibility:hidden}43%{visibility:visible}}
+@keyframes jump-state{0%,45%,47%,76%,79%,100%{visibility:hidden}46%,77%{visibility:visible}}
+@keyframes transition-state{0%,46%,48%,78%,80%,100%{visibility:hidden}47%,79%{visibility:visible}}
+@keyframes fall-state{0%,47%,49%,79%,82%,100%{visibility:hidden}48%,80%{visibility:visible}}
+@keyframes run-state{0%{visibility:hidden}20%{visibility:visible}20.5%{visibility:hidden}21%{visibility:visible}21.5%{visibility:hidden}22%{visibility:visible}22.5%{visibility:hidden}23%{visibility:visible}23.5%{visibility:hidden}24%{visibility:visible}24.5%{visibility:hidden}25%{visibility:visible}25.5%{visibility:hidden}26%{visibility:visible}26.5%{visibility:hidden}27%{visibility:visible}27.5%{visibility:hidden}28%{visibility:visible}28.5%{visibility:hidden}29%{visibility:visible}29.5%{visibility:hidden}30%{visibility:visible}30.5%{visibility:hidden}31%{visibility:visible}31.5%{visibility:hidden}32%{visibility:visible}32.5%{visibility:hidden}33%{visibility:visible}33.5%{visibility:hidden}34%{visibility:visible}34.5%{visibility:hidden}35%{visibility:visible}35.5%{visibility:hidden}36%{visibility:visible}36.5%{visibility:hidden}37%{visibility:visible}37.5%{visibility:hidden}38%{visibility:visible}38.5%{visibility:hidden}39%{visibility:visible}39.5%{visibility:hidden}40%{visibility:visible}40.5%{visibility:hidden}41%{visibility:visible}41.5%{visibility:hidden}42%{visibility:hidden}49%{visibility:visible}49.5%{visibility:hidden}50%{visibility:visible}50.5%{visibility:hidden}51%{visibility:visible}51.5%{visibility:hidden}52%{visibility:visible}52.5%{visibility:hidden}53%{visibility:visible}53.5%{visibility:hidden}54%{visibility:visible}54.5%{visibility:hidden}55%{visibility:visible}55.5%{visibility:hidden}56%{visibility:visible}56.5%{visibility:hidden}57%{visibility:visible}57.5%{visibility:hidden}58%{visibility:visible}58.5%{visibility:hidden}59%{visibility:visible}59.5%{visibility:hidden}60%{visibility:visible}60.5%{visibility:hidden}61%{visibility:visible}61.5%{visibility:hidden}62%{visibility:visible}62.5%{visibility:hidden}63%{visibility:visible}63.5%{visibility:hidden}64%{visibility:visible}64.5%{visibility:hidden}65%{visibility:hidden}82%{visibility:visible}82.5%{visibility:hidden}83%{visibility:visible}83.5%{visibility:hidden}84%{visibility:visible}84.5%{visibility:hidden}85%{visibility:visible}85.5%{visibility:hidden}86%{visibility:visible}86.5%{visibility:hidden}87%{visibility:visible}87.5%{visibility:hidden}88%{visibility:visible}88.5%{visibility:hidden}89%{visibility:visible}89.5%{visibility:hidden}90%{visibility:visible}90.5%{visibility:hidden}91%{visibility:visible}91.5%{visibility:hidden}92%{visibility:visible}92.5%{visibility:hidden}93%{visibility:visible}93.5%{visibility:hidden}94%{visibility:hidden}100%{visibility:hidden}}
+@keyframes run-state2{0%{visibility:hidden}20%{visibility:hidden}20.5%{visibility:visible}21%{visibility:hidden}21.5%{visibility:visible}22%{visibility:hidden}22.5%{visibility:visible}23%{visibility:hidden}23.5%{visibility:visible}24%{visibility:hidden}24.5%{visibility:visible}25%{visibility:hidden}25.5%{visibility:visible}26%{visibility:hidden}26.5%{visibility:visible}27%{visibility:hidden}27.5%{visibility:visible}28%{visibility:hidden}28.5%{visibility:visible}29%{visibility:hidden}29.5%{visibility:visible}30%{visibility:hidden}30.5%{visibility:visible}31%{visibility:hidden}31.5%{visibility:visible}32%{visibility:hidden}32.5%{visibility:visible}33%{visibility:hidden}33.5%{visibility:visible}34%{visibility:hidden}34.5%{visibility:visible}35%{visibility:hidden}35.5%{visibility:visible}36%{visibility:hidden}36.5%{visibility:visible}37%{visibility:hidden}37.5%{visibility:visible}38%{visibility:hidden}38.5%{visibility:visible}39%{visibility:hidden}39.5%{visibility:visible}40%{visibility:hidden}40.5%{visibility:visible}41%{visibility:hidden}41.5%{visibility:visible}42%{visibility:hidden}49%{visibility:hidden}49.5%{visibility:visible}50%{visibility:hidden}50.5%{visibility:visible}51%{visibility:hidden}51.5%{visibility:visible}52%{visibility:hidden}52.5%{visibility:visible}53%{visibility:hidden}53.5%{visibility:visible}54%{visibility:hidden}54.5%{visibility:visible}55%{visibility:hidden}55.5%{visibility:visible}56%{visibility:hidden}56.5%{visibility:visible}57%{visibility:hidden}57.5%{visibility:visible}58%{visibility:hidden}58.5%{visibility:visible}59%{visibility:hidden}59.5%{visibility:visible}60%{visibility:hidden}60.5%{visibility:visible}61%{visibility:hidden}61.5%{visibility:visible}62%{visibility:hidden}62.5%{visibility:visible}63%{visibility:hidden}63.5%{visibility:visible}64%{visibility:hidden}64.5%{visibility:visible}65%{visibility:hidden}82%{visibility:hidden}82.5%{visibility:visible}83%{visibility:hidden}83.5%{visibility:visible}84%{visibility:hidden}84.5%{visibility:visible}85%{visibility:hidden}85.5%{visibility:visible}86%{visibility:hidden}86.5%{visibility:visible}87%{visibility:hidden}87.5%{visibility:visible}88%{visibility:hidden}88.5%{visibility:visible}89%{visibility:hidden}89.5%{visibility:visible}90%{visibility:hidden}90.5%{visibility:visible}91%{visibility:hidden}91.5%{visibility:visible}92%{visibility:hidden}92.5%{visibility:visible}93%{visibility:hidden}93.5%{visibility:visible}94%{visibility:hidden}100%{visibility:hidden}}
+@media(max-width:640px){.ambient-cats{height:72px}.stApp:has(.ambient-cats) [data-testid="stMain"],.stApp:has(.ambient-cats) section.main{height:calc(100dvh - 72px);max-height:calc(100dvh - 72px)}}
+@media(prefers-reduced-motion:reduce){.matcha-track,.matcha-sprite,.pose,.stamp.fresh{animation:none!important}.matcha-track{left:8vw}.pose{visibility:hidden!important}.pose.idle{visibility:visible!important}}
+@keyframes idle-state{0%{visibility:visible}20%{visibility:hidden}65%{visibility:visible}75%{visibility:hidden}94%{visibility:visible}100%{visibility:visible}}
+@keyframes wall-state{0%{visibility:hidden}42%{visibility:visible}46%{visibility:hidden}100%{visibility:hidden}}
+
+/* v2.4: two font families and visible native sidebar control */
+:root{--heading:Georgia,serif;--body:system-ui,sans-serif}
+.stApp,.stApp p,.stApp label,.stApp button,.stApp input,.stApp textarea,.stApp select{font-family:var(--body)}
+.stApp h1,.stApp h2,.stApp h3,.stApp h4,.sidebrand strong,.cafetitle strong{font-family:var(--heading)!important}
+[data-testid="stSidebarCollapsedControl"] button,[data-testid="collapsedControl"] button,button[data-testid="stSidebarCollapsedControl"]{background:#345846!important;color:#fff!important;border:1px solid #203d30!important;border-radius:8px!important;min-height:40px!important;width:auto!important;padding:6px 10px!important;display:flex!important;align-items:center;gap:6px}
+[data-testid="stSidebarCollapsedControl"] button::after,[data-testid="collapsedControl"] button::after,button[data-testid="stSidebarCollapsedControl"]::after{content:"Study menu";font:600 13px system-ui,sans-serif;white-space:nowrap;color:white}
+[data-testid="stSidebarCollapsedControl"] svg,[data-testid="collapsedControl"] svg{color:white!important}
+.matcha-touch{display:block;position:relative;width:60px;height:40px;pointer-events:auto;cursor:pointer}
+.matcha-touch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;margin:0}
+.matcha-touch:focus-within{outline:2px solid #345846;outline-offset:2px;border-radius:5px}
+.matcha-hop{display:block;width:100%;height:100%;position:relative;pointer-events:none}
+.matcha-track:hover,.matcha-track:focus-within,.matcha-track:hover .pose,.matcha-track:hover .matcha-sprite,.matcha-track:focus-within .pose,.matcha-track:focus-within .matcha-sprite{animation-play-state:paused}
+.matcha-hearts{position:absolute;left:15px;top:-10px;color:#a65355;font-size:17px;opacity:0;white-space:nowrap}
+.matcha-touch:focus-within input:checked + .matcha-hop{animation:happy-hop-a .65s ease both}
+.matcha-touch:focus-within input:not(:checked) + .matcha-hop{animation:happy-hop-b .65s ease both}
+.matcha-touch:focus-within input:checked + .matcha-hop .matcha-hearts{animation:hearts-a 1s ease both}
+.matcha-touch:focus-within input:not(:checked) + .matcha-hop .matcha-hearts{animation:hearts-b 1s ease both}
+@keyframes happy-hop-a{0%,100%{transform:translateY(0)}45%{transform:translateY(-18px)}}
+@keyframes happy-hop-b{0%,100%{transform:translateY(0)}45%{transform:translateY(-18px)}}
+@keyframes hearts-a{0%,100%{opacity:0}20%,65%{opacity:1}100%{transform:translateY(-15px)}}
+@keyframes hearts-b{0%,100%{opacity:0}20%,65%{opacity:1}100%{transform:translateY(-15px)}}
+@media(prefers-reduced-motion:reduce){.matcha-hop,.matcha-hearts{animation:none!important}.matcha-touch:focus-within .matcha-hearts{opacity:1}}
+/* Keyboard focus remains visible without permanently stopping the roaming loop. */
+.matcha-track:focus-within:not(:hover),.matcha-track:focus-within:not(:hover) .pose,.matcha-track:focus-within:not(:hover) .matcha-sprite{animation-play-state:running}
